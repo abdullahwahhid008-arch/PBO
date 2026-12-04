@@ -1,0 +1,188 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner input = new Scanner(System.in);
+    static ArrayList<Transaksi> daftarTransaksi = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        int pilihan;
+
+        do {
+            
+            System.out.println("\nSistem Pengelolaan Layanan Cuci Mobil");
+            System.out.println("1. Daftar Layanan");
+            System.out.println("2. Transaksi Cuci Mobil");
+            System.out.println("3. Riwayat Transaksi");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih menu: ");
+
+            pilihan = inputAngka();
+
+            switch (pilihan) {
+                case 1:
+                    tampilkanLayanan();
+                    break;
+
+                case 2:
+                    tambahTransaksi();
+                    break;
+
+                case 3:
+                    tampilkanTransaksi();
+                    break;
+
+                case 4:
+                    System.out.println("Terima kasih sudah menggunakan program.");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak tersedia!");
+            }
+
+        } while (pilihan != 4);
+    }
+
+    static void tampilkanLayanan() {
+        System.out.println("\n===== DAFTAR LAYANAN =====");
+        System.out.println("1. Cuci Eksterior          Rp25.000");
+        System.out.println("2. Cuci Eksterior + Interior Rp40.000");
+        System.out.println("3. Cuci Premium            Rp60.000");
+    }
+
+    static void tambahTransaksi() {
+
+        System.out.println("\n===== TRANSAKSI CUCI MOBIL =====");
+
+        input.nextLine();
+
+        System.out.print("Nama pelanggan: ");
+        String nama = input.nextLine();
+
+        System.out.print("Nomor kendaraan: ");
+        String nomor = input.nextLine();
+
+        tampilkanLayanan();
+
+        System.out.print("Pilih layanan (1-3): ");
+        int pilihanLayanan = inputAngka();
+
+        LayananCuci layanan;
+
+        if (pilihanLayanan == 1) {
+            layanan = new LayananCuci("Cuci Eksterior", 25000);
+        } else if (pilihanLayanan == 2) {
+            layanan = new LayananCuci("Cuci Eksterior + Interior", 40000);
+        } else if (pilihanLayanan == 3) {
+            layanan = new LayananCuci("Cuci Premium", 60000);
+        } else {
+            System.out.println("Pilihan layanan tidak tersedia!");
+            return;
+        }
+
+        System.out.print("Jumlah kendaraan: ");
+        int jumlah = inputAngka();
+
+        if (jumlah <= 0) {
+            System.out.println("Jumlah kendaraan harus lebih dari 0!");
+            return;
+        }
+
+        Transaksi transaksi = new Transaksi(
+                nama, nomor, layanan, jumlah
+        );
+
+        daftarTransaksi.add(transaksi);
+
+        System.out.println("\n===== STRUK TRANSAKSI =====");
+        System.out.println("Nama pelanggan : " + transaksi.getNama());
+        System.out.println("Nomor kendaraan: " + transaksi.getNomor());
+        System.out.println("Layanan        : " + layanan.getNama());
+        System.out.println("Harga layanan  : Rp" + layanan.getHarga());
+        System.out.println("Jumlah         : " + jumlah);
+        System.out.println("Total biaya    : Rp" + transaksi.hitungTotal());
+        System.out.println("Status         : Selesai");
+    }
+
+    static void tampilkanTransaksi() {
+
+        System.out.println("\n===== RIWAYAT TRANSAKSI =====");
+
+        if (daftarTransaksi.isEmpty()) {
+            System.out.println("Belum ada transaksi.");
+            return;
+        }
+
+        for (int i = 0; i < daftarTransaksi.size(); i++) {
+            Transaksi transaksi = daftarTransaksi.get(i);
+
+            System.out.println("\nTransaksi ke-" + (i + 1));
+            System.out.println("Nama pelanggan : " + transaksi.getNama());
+            System.out.println("Nomor kendaraan: " + transaksi.getNomor());
+            System.out.println("Layanan        : " + transaksi.getLayanan().getNama());
+            System.out.println("Total biaya    : Rp" + transaksi.hitungTotal());
+        }
+    }
+
+    static int inputAngka() {
+        while (!input.hasNextInt()) {
+            System.out.print("Masukkan angka yang benar: ");
+            input.next();
+        }
+
+        return input.nextInt();
+    }
+}
+
+class LayananCuci {
+
+    private String nama;
+    private int harga;
+
+    public LayananCuci(String nama, int harga) {
+        this.nama = nama;
+        this.harga = harga;
+    }
+
+    public String getNama() {
+        return nama;
+    }
+
+    public int getHarga() {
+        return harga;
+    }
+}
+
+class Transaksi {
+
+    private String nama;
+    private String nomor;
+    private LayananCuci layanan;
+    private int jumlah;
+
+    public Transaksi(String nama, String nomor,
+                     LayananCuci layanan, int jumlah) {
+        this.nama = nama;
+        this.nomor = nomor;
+        this.layanan = layanan;
+        this.jumlah = jumlah;
+    }
+
+    public String getNama() {
+        return nama;
+    }
+
+    public String getNomor() {
+        return nomor;
+    }
+
+    public LayananCuci getLayanan() {
+        return layanan;
+    }
+
+    public int hitungTotal() {
+        return layanan.getHarga() * jumlah;
+    }
+}
