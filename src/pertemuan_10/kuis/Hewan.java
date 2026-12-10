@@ -1,23 +1,41 @@
-package kuis;
+package pertahanan;
 
-public class Hewan {
-    protected String nama;
+public abstract class Hewan {
 
-    public Hewan(String nama) {
+    private String nama;
+    private int umur;
+    private String jenisKelamin;
+    private String habitat;
+
+    public Hewan(String nama, int umur, String jenisKelamin, String habitat) {
         this.nama = nama;
+        this.umur = umur;
+        this.jenisKelamin = jenisKelamin;
+        this.habitat = habitat;
     }
 
-    public void tampilkanInfo() {
-        System.out.println("Nama: " + nama);
-        System.out.println("Suara: " + suara());
-        System.out.println("Makanan: " + makan());
+    public String getNama() {
+        return nama;
     }
 
-    public String suara() {
-        return "Hewan mengeluarkan suara";
+    public int getUmur() {
+        return umur;
     }
 
-    public String makan() {
-        return "Hewan mencari makanan";
+    public String getJenisKelamin() {
+        return jenisKelamin;
     }
+
+    public String getHabitat() {
+        return habitat;
+    }
+
+    public void tampilkanData() {
+        System.out.println("Nama          : " + nama);
+        System.out.println("Umur          : " + umur + " tahun");
+        System.out.println("Jenis Kelamin : " + jenisKelamin);
+        System.out.println("Habitat       : " + habitat);
+    }
+
+    public abstract void bertahan();
 }
