@@ -1,3 +1,5 @@
+package kuis;
+
 public class Karnivora extends Hewan {
     public Karnivora(String nama) {
         super(nama);

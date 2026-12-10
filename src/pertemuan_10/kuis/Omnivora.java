@@ -1,3 +1,5 @@
+package kuis;
+
 public class Omnivora extends Hewan {
     public Omnivora(String nama) {
         super(nama);

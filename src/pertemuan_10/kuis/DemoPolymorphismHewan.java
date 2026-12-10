@@ -1,3 +1,5 @@
+package kuis;
+
 public class DemoPolymorphismHewan {
     public static void main(String[] args) {
         Hewan[] daftarHewan = {

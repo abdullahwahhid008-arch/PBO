@@ -1,3 +1,5 @@
+package kuis;
+
 public class Hewan {
     protected String nama;
 
