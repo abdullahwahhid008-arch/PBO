@@ -1,5 +1,7 @@
-public class Herbivora extends Hewan {
-    public Herbivora(String nama) {
+package kuis;
+
+public class Menggunakan_Racun extends Hewan {
+    public Menggunakan_Racun(String nama) {
         super(nama);
     }
 
