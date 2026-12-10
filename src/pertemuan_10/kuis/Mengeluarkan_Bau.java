@@ -1,7 +1,7 @@
 package kuis;
 
-public class Omnivora extends Hewan {
-    public Omnivora(String nama) {
+public class Mengeluarkan_Bau extends Hewan {
+    public Mengeluarkan_Bau(String nama) {
         super(nama);
     }
 
