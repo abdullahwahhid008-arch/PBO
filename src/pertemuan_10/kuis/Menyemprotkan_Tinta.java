@@ -1,7 +1,7 @@
 package kuis;
 
-public class Karnivora extends Hewan {
-    public Karnivora(String nama) {
+public class Menyemprotkan_Tinta extends Hewan {
+    public Menyemprotkan_Tinta(String nama) {
         super(nama);
     }
 
