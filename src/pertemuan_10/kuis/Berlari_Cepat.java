@@ -1,17 +1,14 @@
-package kuis;
-
+package pertahanan;
 public class Berlari_Cepat extends Hewan {
-    public Berlari_Cepat(String nama) {
-        super(nama);
+    public Berlari_Cepat(String nama, int umur,
+            String jenisKelamin, String habitat) {
+        super(nama, umur, jenisKelamin, habitat);
     }
 
     @Override
-    public String suara() {
-        return "Bersiul atau mengeluarkan suara";
-    }
-
-    @Override
-    public String makan() {
-        return "Memakan tumbuhan dan daging";
+    public void bertahan() {
+        System.out.println("Kemampuan : Berlari Cepat");
+        System.out.println(getNama()
+                + " melarikan diri dari musuh dengan berlari cepat.");
     }
 }
