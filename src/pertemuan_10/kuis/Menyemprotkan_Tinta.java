@@ -1,17 +1,14 @@
-package kuis;
-
+package pertahanan;
 public class Menyemprotkan_Tinta extends Hewan {
-    public Menyemprotkan_Tinta(String nama) {
-        super(nama);
+    public Menyemprotkan_Tinta(String nama, int umur,
+            String jenisKelamin, String habitat) {
+        super(nama, umur, jenisKelamin, habitat);
     }
 
     @Override
-    public String suara() {
-        return "Mengaum";
-    }
-
-    @Override
-    public String makan() {
-        return "Memakan daging";
+    public void bertahan() {
+        System.out.println("Kemampuan : Menyemprotkan Tinta");
+        System.out.println(getNama()
+                + " mengeluarkan tinta untuk menghindari musuh.");
     }
 }
