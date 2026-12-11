@@ -7,7 +7,7 @@ Repository ini berisi tugas dan dokumentasi mata kuliah Pemrograman Berorientasi
 ## Struktur Repository
 
 - .vscode — Pengaturan Visual Studio Code
-- in — Tempat hasil kompilasi program Java
+- project — Tempat hasil kompilasi program Java
 - docs — Dokumentasi dan tugas setiap pertemuan
 - src — Source code program Java
 
