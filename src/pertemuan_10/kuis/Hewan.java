@@ -1,19 +1,20 @@
-package pertahanan;
+package pertemuan_10.kuis;
 
 public abstract class Hewan {
 
+    // Atribut private
     private String nama;
     private int umur;
-    private String jenisKelamin;
     private String habitat;
 
-    public Hewan(String nama, int umur, String jenisKelamin, String habitat) {
+    // Constructor
+    public Hewan(String nama, int umur, String habitat) {
         this.nama = nama;
         this.umur = umur;
-        this.jenisKelamin = jenisKelamin;
         this.habitat = habitat;
     }
 
+    // Getter
     public String getNama() {
         return nama;
     }
@@ -22,20 +23,17 @@ public abstract class Hewan {
         return umur;
     }
 
-    public String getJenisKelamin() {
-        return jenisKelamin;
-    }
-
     public String getHabitat() {
         return habitat;
     }
 
-    public void tampilkanData() {
-        System.out.println("Nama          : " + nama);
-        System.out.println("Umur          : " + umur + " tahun");
-        System.out.println("Jenis Kelamin : " + jenisKelamin);
-        System.out.println("Habitat       : " + habitat);
+    // Menampilkan identitas hewan
+    public void tampilkanIdentitas() {
+        System.out.println("Nama Hewan : " + nama);
+        System.out.println("Umur       : " + umur + " tahun");
+        System.out.println("Habitat    : " + habitat);
     }
 
-    public abstract void bertahan();
+    // Method abstrak
+    public abstract void caraMelindungiDiri();
 }
