@@ -1,13 +1,13 @@
 {
     "java.project.sourcePaths": [
         "src",
-        "project/pertemuan-3",
-        "project/pertemuan-4",
-        "project/pertemuan-5",
-        "project/pertemuan-6",
-        "project/pertemuan-7",
-        "project/pertemuan-8",
-        "project/pertemuan-9",
+        "project/pertemuan-03",
+        "project/pertemuan-04",
+        "project/pertemuan-05",
+        "project/pertemuan-06",
+        "project/pertemuan-07",
+        "project/pertemuan-08",
+        "project/pertemuan-09",
         "project/pertemuan-10",
         "project/pertemuan-11"
     ],
