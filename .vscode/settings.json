@@ -1,6 +1,18 @@
 {
-    "java.project.sourcePaths": ["src"],
+    "java.project.sourcePaths": [
+        "src",
+        "project/pertemuan-3",
+        "project/pertemuan-4",
+        "project/pertemuan-5",
+        "project/pertemuan-6",
+        "project/pertemuan-7",
+        "project/pertemuan-8",
+        "project/pertemuan-9",
+        "project/pertemuan-10",
+        "project/pertemuan-11"
+    ],
     "java.project.outputPath": "bin",
     "java.debug.settings.enableRunDebugCodeLens": true,
-    "explorer.compactFolders": false
+    "explorer.compactFolders": false,
+    "explorer.sortOrder": "type"
 }
